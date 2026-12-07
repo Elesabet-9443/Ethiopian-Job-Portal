@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Jobs | ETHIO JOB</title>
+    <link rel="stylesheet" href="css/jobs.css">
+</head>
+<body>
+
+<header class="navbar">
+    <h2>ETHIO <span>JOB</span></h2>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="jobs.html">Browse Jobs</a>
+        <a href="login.html">Login</a>
+<a href="register.html" class="register-btn">Register</a>
+    </nav>
+</header>
+
+<main>
+
+    <section class="page-heading">
+        <h1>Find Your Next Opportunity</h1>
+
+        <p>Explore job opportunities across Ethiopia.</p>
+    </section>
+
+    <section class="search-section">
+
+        <input
+            type="text"
+            id="keyword"
+            placeholder="Job title or company"
+        >
+
+        <select id="location">
+            <option value="">All Locations</option>
+            <option value="addis ababa">Addis Ababa</option>
+            <option value="hawassa">Hawassa</option>
+            <option value="bahir dar">Bahir Dar</option>
+            <option value="adama">Adama</option>
+            <option value="dire dawa">Dire Dawa</option>
+        </select>
+
+        <select id="category">
+            <option value="">All Categories</option>
+            <option value="information technology">
+                Information Technology
+            </option>
+            <option value="finance">Finance</option>
+            <option value="engineering">Engineering</option>
+            <option value="healthcare">Healthcare</option>
+            <option value="marketing">Marketing</option>
+        </select>
+
+        <button onclick="filterJobs()">Search Jobs</button>
+
+    </section>
+
+    <section class="jobs-section">
+
+        <h2>Available Jobs</h2>
+
+        <p id="jobCount">4 jobs found</p>
+
+        <div id="jobList">
+
+            <!-- JOB 1 -->
+
+            <article class="job-card"
+                data-title="frontend developer"
+                data-company="ethio telecom"
+                data-location="addis ababa"
+                data-category="information technology">
+
+                <h3>Frontend Developer</h3>
+
+                <p class="company">Ethio Telecom</p>
+
+                <p class="location">Addis Ababa</p>
+
+                <p>Category: Information Technology</p>
+
+                <p class="job-type">Full Time</p>
+
+                <a href="job-details.html?job=frontend-developer">
+                    View Details
+                </a>
+
+            </article>
+
+            <!-- JOB 2 -->
+
+            <article class="job-card"
+                data-title="accountant"
+                data-company="commercial bank of ethiopia"
+                data-location="addis ababa"
+                data-category="finance">
+
+                <h3>Accountant</h3>
+
+                <p class="company">Commercial Bank of Ethiopia</p>
+
+                <p class="location">Addis Ababa</p>
+
+                <p>Category: Finance</p>
+
+                <p class="job-type">Full Time</p>
+
+                <a href="job-details.html?job=accountant">
+                    View Details
+                </a>
+
+            </article>
+
+            <!-- JOB 3 -->
+
+            <article class="job-card"
+                data-title="civil engineer"
+                data-company="ethiopian construction works corporation"
+                data-location="hawassa"
+                data-category="engineering">
+
+                <h3>Civil Engineer</h3>
+
+                <p class="company">
+                    Ethiopian Construction Works Corporation
+                </p>
+
+                <p class="location">Hawassa</p>
+
+                <p>Category: Engineering</p>
+
+                <p class="job-type">Full Time</p>
+
+                <a href="job-details.html?job=civil-engineer">
+                    View Details
+                </a>
+
+            </article>
+
+            <!-- JOB 4 -->
+
+            <article class="job-card"
+                data-title="marketing officer"
+                data-company="safaricom ethiopia"
+                data-location="adama"
+                data-category="marketing">
+
+                <h3>Marketing Officer</h3>
+
+                <p class="company">Safaricom Ethiopia</p>
+
+                <p class="location">Adama</p>
+
+                <p>Category: Marketing</p>
+
+                <p class="job-type">Full Time</p>
+
+                <a href="job-details.html?job=marketing-officer">
+                    View Details
+                </a>
+
+            </article>
+
+        </div>
+
+        <p id="noResults" hidden>
+            No jobs found. Try another search.
+        </p>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>&copy; 2026 ETHIO JOB. All rights reserved.</p>
+</footer>
+
+<script src="js/jobs.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Details | ETHIO JOB</title>
+    <link rel="stylesheet" href="css/job-details.css">
+</head>
+<body>
+
+<header class="navbar">
+    <h2>ETHIO <span>JOB</span></h2>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="jobs.html">Browse Jobs</a>
+        <a href="#">Login</a>
+        <a href="#" class="register-btn">Register</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <a href="jobs.html" class="back-link">
+        &larr; Back to Job Listings
+    </a>
+
+    <section class="job-header">
+        <div>
+            <p class="small-heading">JOB OPPORTUNITY</p>
+            <h1 id="jobTitle">Loading job...</h1>
+            <h3 id="companyName">Company</h3>
+        </div>
+
+        <span class="job-status">Open Position</span>
+    </section>
+
+    <section class="details-layout">
+
+        <div class="main-content">
+
+            <article class="details-card">
+                <h2>Job Overview</h2>
+
+                <div class="overview-grid">
+                    <div>
+                        <span>Location</span>
+                        <strong id="jobLocation"></strong>
+                    </div>
+
+                    <div>
+                        <span>Category</span>
+                        <strong id="jobCategory"></strong>
+                    </div>
+
+                    <div>
+                        <span>Employment Type</span>
+                        <strong id="jobType"></strong>
+                    </div>
+
+                    <div>
+                        <span>Salary</span>
+                        <strong id="jobSalary"></strong>
+                    </div>
+
+                    <div>
+                        <span>Application Deadline</span>
+                        <strong id="jobDeadline"></strong>
+                    </div>
+                </div>
+            </article>
+
+            <article class="details-card">
+                <h2>Job Description</h2>
+                <p id="jobDescription"></p>
+            </article>
+
+            <article class="details-card">
+                <h2>Responsibilities</h2>
+                <ul id="responsibilities"></ul>
+            </article>
+
+            <article class="details-card">
+                <h2>Required Qualifications</h2>
+                <ul id="qualifications"></ul>
+            </article>
+
+        </div>
+
+        <aside class="apply-card">
+            <h2>Interested in this Job?</h2>
+
+            <p>
+                Submit your application and take the next
+                step in your career.
+            </p>
+
+            <button id="applyButton" onclick="showApplicationForm()">
+                Apply Now
+            </button>
+
+            <p class="notice">
+                You will need to provide your contact details
+                and CV.
+            </p>
+        </aside>
+
+    </section>
+
+    <section class="application-section" id="applicationSection" hidden>
+
+        <h2>Submit Your Application</h2>
+
+        <p>Complete the form below to apply for this position.</p>
+
+        <form id="applicationForm">
+
+            <label for="applicantName">Full Name</label>
+            <input
+                type="text"
+                id="applicantName"
+                placeholder="Enter your full name"
+                required
+            >
+
+            <label for="applicantEmail">Email Address</label>
+            <input
+                type="email"
+                id="applicantEmail"
+                placeholder="Enter your email address"
+                required
+            >
+
+            <label for="applicantPhone">Phone Number</label>
+            <input
+                type="tel"
+                id="applicantPhone"
+                placeholder="Enter your phone number"
+                required
+            >
+
+            <label for="applicantCV">Upload Your CV (PDF)</label>
+            <input
+                type="file"
+                id="applicantCV"
+                accept=".pdf,application/pdf"
+                required
+            >
+
+            <label for="coverLetter">Cover Letter</label>
+            <textarea
+                id="coverLetter"
+                rows="5"
+                placeholder="Write a short cover letter..."
+            ></textarea>
+
+            <button type="submit">Submit Application</button>
+
+            <p id="applicationMessage" role="status"></p>
+
+        </form>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>&copy; 2026 ETHIO JOB. All rights reserved.</p>
+</footer>
+
+<script src="js/job-details.js"></script>
+
+</body>
+</html>

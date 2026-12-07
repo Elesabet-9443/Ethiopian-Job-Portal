@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ETHIO JOB | Applications Management</title>
+    <link rel="stylesheet" href="css/applications.css">
+</head>
+<body>
+
+<header class="topbar">
+    <h2>ETHIO JOB</h2>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="jobs.html">Browse Jobs</a>
+        <a href="employer.html">Employer Dashboard</a>
+        <a href="post-job.html">Post a Job</a>
+    </nav>
+</header>
+
+<main class="container">
+    <section class="welcome">
+        <h1>Applications Management</h1>
+        <p>Review applicants and manage recruitment progress.</p>
+    </section>
+
+    <section class="statistics">
+        <div class="stat-card">
+            <h3>Total Applications</h3>
+            <p id="totalApplications">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Pending</h3>
+            <p id="pendingApplications">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Shortlisted</h3>
+            <p id="shortlistedApplications">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Accepted</h3>
+            <p id="acceptedApplications">0</p>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Applicant Records</h2>
+
+        <div class="filter-area">
+            <input
+                type="text"
+                id="searchApplicant"
+                placeholder="Search by applicant or job title"
+            >
+
+            <select id="statusFilter">
+                <option value="">All Statuses</option>
+                <option value="Pending">Pending</option>
+                <option value="Shortlisted">Shortlisted</option>
+                <option value="Accepted">Accepted</option>
+                <option value="Rejected">Rejected</option>
+            </select>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Applicant</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Job Title</th>
+                        <th>Date Applied</th>
+                        <th>CV Filename</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="applicationsTable"></tbody>
+            </table>
+        </div>
+
+        <p id="emptyMessage" class="empty-message"></p>
+    </section>
+</main>
+
+<footer>
+    <p>&copy; 2026 ETHIO JOB. All rights reserved.</p>
+</footer>
+
+<script src="js/applications.js"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post a Job | ETHIO JOB</title>
+    <link rel="stylesheet" href="css/post-job.css">
+</head>
+<body>
+
+<header class="navbar">
+    <h2>ETHIO <span>JOB</span></h2>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="jobs.html">Browse Jobs</a>
+        <a href="employer.html">Dashboard</a>
+    </nav>
+</header>
+
+<main class="form-container">
+
+    <section class="form-card">
+
+        <h1 id="formHeading">Post a New Job</h1>
+
+        <p class="subtitle">
+            Provide the details of your vacancy.
+        </p>
+
+        <form id="jobForm">
+
+            <label for="jobTitle">Job Title</label>
+            <input
+                type="text"
+                id="jobTitle"
+                placeholder="Example: Software Developer"
+                required
+            >
+
+            <label for="companyName">Company Name</label>
+            <input
+                type="text"
+                id="companyName"
+                placeholder="Enter company name"
+                required
+            >
+
+            <label for="jobLocation">Job Location</label>
+            <select id="jobLocation" required>
+                <option value="">Select location</option>
+                <option>Addis Ababa</option>
+                <option>Hawassa</option>
+                <option>Bahir Dar</option>
+                <option>Adama</option>
+                <option>Dire Dawa</option>
+                <option>Mekelle</option>
+                <option>Jimma</option>
+                <option>Other</option>
+            </select>
+
+            <label for="jobCategory">Job Category</label>
+            <select id="jobCategory" required>
+                <option value="">Select category</option>
+                <option>Information Technology</option>
+                <option>Finance</option>
+                <option>Engineering</option>
+                <option>Healthcare</option>
+                <option>Marketing</option>
+                <option>Education</option>
+                <option>Other</option>
+            </select>
+
+            <label for="jobType">Employment Type</label>
+            <select id="jobType" required>
+                <option value="">Select employment type</option>
+                <option>Full Time</option>
+                <option>Part Time</option>
+                <option>Contract</option>
+                <option>Internship</option>
+                <option>Remote</option>
+            </select>
+
+            <label for="jobSalary">Salary</label>
+            <input
+                type="text"
+                id="jobSalary"
+                placeholder="Example: Negotiable or 15,000 ETB"
+                required
+            >
+
+            <label for="jobDeadline">Application Deadline</label>
+            <input type="date" id="jobDeadline" required>
+
+            <label for="jobDescription">Job Description</label>
+            <textarea
+                id="jobDescription"
+                rows="5"
+                placeholder="Describe the job..."
+                required
+            ></textarea>
+
+            <label for="jobResponsibilities">Responsibilities</label>
+            <textarea
+                id="jobResponsibilities"
+                rows="5"
+                placeholder="Enter responsibilities, one per line"
+                required
+            ></textarea>
+
+            <label for="jobQualifications">Qualifications</label>
+            <textarea
+                id="jobQualifications"
+                rows="5"
+                placeholder="Enter qualifications, one per line"
+                required
+            ></textarea>
+
+            <button type="submit" id="submitButton">
+                Publish Job
+            </button>
+
+            <p id="jobMessage" role="status"></p>
+
+        </form>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>&copy; 2026 ETHIO JOB. All rights reserved.</p>
+</footer>
+
+<script src="js/post-job.js"></script>
+
+</body>
+</html>

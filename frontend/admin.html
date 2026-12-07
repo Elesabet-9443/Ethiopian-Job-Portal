@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ETHIO JOB | Admin Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6fa;
+            color: #243044;
+        }
+
+        header {
+            background: #14213d;
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            font-size: 24px;
+        }
+
+        .layout {
+            display: flex;
+            min-height: calc(100vh - 70px);
+        }
+
+        aside {
+            width: 220px;
+            background: #243b55;
+            padding: 25px 15px;
+            color: white;
+        }
+
+        aside h3 {
+            margin-bottom: 25px;
+        }
+
+        aside a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 13px;
+            margin-bottom: 8px;
+            border-radius: 5px;
+        }
+
+        aside a:hover,
+        aside a.active {
+            background: #fca311;
+            color: #14213d;
+        }
+
+        main {
+            flex: 1;
+            padding: 30px;
+            min-width: 0;
+        }
+
+        .intro {
+            margin-bottom: 25px;
+        }
+
+        .intro h2 {
+            margin-bottom: 8px;
+        }
+
+        .token-box {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .token-box input {
+            width: 100%;
+            padding: 12px;
+            margin: 12px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            border: none;
+            padding: 10px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .primary {
+            background: #fca311;
+            color: #14213d;
+        }
+
+        .approve {
+            background: #198754;
+            color: white;
+            margin-right: 5px;
+        }
+
+        .reject {
+            background: #dc3545;
+            color: white;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 22px;
+            border-radius: 8px;
+            border-left: 5px solid #fca311;
+            box-shadow: 0 2px 8px #0000000d;
+        }
+
+        .stat-card h3 {
+            font-size: 14px;
+            color: #667085;
+            margin-bottom: 12px;
+        }
+
+        .stat-card p {
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        .panel {
+            background: white;
+            padding: 22px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            overflow-x: auto;
+        }
+
+        .panel h2 {
+            margin-bottom: 18px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th, td {
+            padding: 13px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background: #f4f6fa;
+        }
+
+        .message {
+            margin: 12px 0;
+            font-size: 14px;
+        }
+
+        .success {
+            color: #198754;
+        }
+
+        .error {
+            color: #dc3545;
+        }
+
+        @media (max-width: 900px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .layout {
+                flex-direction: column;
+            }
+
+            aside {
+                width: 100%;
+            }
+
+            main {
+                padding: 18px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>ETHIO JOB</h1>
+    <span>Administrator Panel</span>
+</header>
+
+<div class="layout">
+
+    <aside>
+        <h3>Admin Menu</h3>
+        <a href="index.html">Home</a>
+        <a href="jobs.html">Job Listings</a>
+        <a href="#overview" class="active">Dashboard</a>
+        <a href="#pending">Pending Jobs</a>
+        <a href="#all-jobs">All Jobs</a>
+    </aside>
+
+    <main>
+
+        <section class="intro" id="overview">
+            <h2>Admin Dashboard</h2>
+            <p>Manage users, job listings, and applications.</p>
+        </section>
+
+        <section class="token-box">
+            <h3>Administrator Authentication</h3>
+            <p>Paste the administrator access token obtained from your login API.</p>
+
+            <input
+                type="password"
+                id="adminToken"
+                placeholder="Paste administrator access token"
+            >
+
+            <button class="primary" onclick="connectDashboard()">
+                Connect Dashboard
+            </button>
+
+            <p id="message" class="message"></p>
+        </section>
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <h3>Total Users</h3>
+                <p id="totalUsers">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Jobs</h3>
+                <p id="totalJobs">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Pending Jobs</h3>
+                <p id="pendingJobs">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Applications</h3>
+                <p id="totalApplications">0</p>
+            </div>
+
+        </section>
+
+        <section class="panel" id="pending">
+            <h2>Pending Job Approvals</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Job Title</th>
+                        <th>Location</th>
+                        <th>Category</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="pendingTable">
+                    <tr>
+                        <td colspan="4">Connect your administrator account to load jobs.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="panel" id="all-jobs">
+            <h2>All Job Listings</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Job Title</th>
+                        <th>Location</th>
+                        <th>Category</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="allJobsTable">
+                    <tr>
+                        <td colspan="4">No data loaded yet.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+</div>
+
+<script>
+    const API_URL = "http://127.0.0.1:8000";
+
+    let adminToken = "";
+
+    function showMessage(message, type) {
+        const element = document.getElementById("message");
+        element.textContent = message;
+        element.className = "message " + type;
+    }
+
+    async function apiRequest(endpoint, options = {}) {
+        const response = await fetch(API_URL + endpoint, {
+            ...options,
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + adminToken,
+                ...(options.headers || {})
+            }
+        });
+
+        if (!response.ok) {
+            const errorText = await response.text();
+            throw new Error("API error " + response.status + ": " + errorText);
+        }
+
+        return response.json();
+    }
+
+    async function connectDashboard() {
+        adminToken = document.getElementById("adminToken").value.trim();
+
+        if (!adminToken) {
+            showMessage("Please enter your administrator token.", "error");
+            return;
+        }
+
+        try {
+            await loadStatistics();
+            await loadPendingJobs();
+            await loadAllJobs();
+
+            showMessage("Administrator dashboard connected successfully.", "success");
+
+        } catch (error) {
+            showMessage(error.message, "error");
+        }
+    }
+
+    async function loadStatistics() {
+        const data = await apiRequest("/admin/stats");
+
+        document.getElementById("totalUsers").textContent =
+            data.total_users ?? 0;
+
+        document.getElementById("totalJobs").textContent =
+            data.total_jobs ?? 0;
+
+        document.getElementById("pendingJobs").textContent =
+            data.pending_jobs ?? 0;
+
+        document.getElementById("totalApplications").textContent =
+            data.total_applications ?? 0;
+    }
+
+    async function loadPendingJobs() {
+        const jobs = await apiRequest("/admin/jobs/pending");
+        const table = document.getElementById("pendingTable");
+
+        table.innerHTML = "";
+
+        if (!jobs.length) {
+            table.innerHTML =
+                '<tr><td colspan="4">No pending jobs found.</td></tr>';
+            return;
+        }
+
+        jobs.forEach(job => {
+            const row = document.createElement("tr");
+
+            row.innerHTML = `
+                <td>${escapeHTML(job.title)}</td>
+                <td>${escapeHTML(job.location)}</td>
+                <td>${escapeHTML(job.category)}</td>
+                <td>
+                    <button class="approve"
+                        onclick="reviewJob(${job.id}, 'Active')">
+                        Approve
+                    </button>
+
+                    <button class="reject"
+                        onclick="reviewJob(${job.id}, 'Rejected')">
+                        Reject
+                    </button>
+                </td>
+            `;
+
+            table.appendChild(row);
+        });
+    }
+
+    async function loadAllJobs() {
+        const jobs = await apiRequest("/admin/jobs");
+        const table = document.getElementById("allJobsTable");
+
+        table.innerHTML = "";
+
+        if (!jobs.length) {
+            table.innerHTML =
+                '<tr><td colspan="4">No jobs found.</td></tr>';
+            return;
+        }
+
+        jobs.forEach(job => {
+            const row = document.createElement("tr");
+
+            row.innerHTML = `
+                <td>${escapeHTML(job.title)}</td>
+                <td>${escapeHTML(job.location)}</td>
+                <td>${escapeHTML(job.category)}</td>
+                <td>${escapeHTML(job.status)}</td>
+            `;
+
+            table.appendChild(row);
+        });
+    }
+
+    async function reviewJob(jobId, status) {
+        const confirmation = confirm(
+            "Are you sure you want to mark this job as " + status + "?"
+        );
+
+        if (!confirmation) return;
+
+        try {
+            await apiRequest(`/admin/jobs/${jobId}/review`, {
+                method: "PATCH",
+                body: JSON.stringify({ status: status })
+            });
+
+            showMessage("Job successfully updated.", "success");
+
+            await loadStatistics();
+            await loadPendingJobs();
+            await loadAllJobs();
+
+        } catch (error) {
+            showMessage(error.message, "error");
+        }
+    }
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, character => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        })[character]);
+    }
+</script>
+
+</body>
+</html>

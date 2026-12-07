@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | ETHIO JOB</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .auth-box {
+            max-width: 500px;
+            margin: 45px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,.08);
+        }
+        .auth-box h2 { text-align: center; }
+        .auth-box button { width: 100%; }
+        .auth-box p { text-align: center; margin-top: 15px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>ETHIO JOB</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="jobs.html">Find Jobs</a>
+        <a href="login.html">Login</a>
+    </nav>
+</header>
+
+<main class="container">
+    <div class="auth-box">
+        <h2>Create Your Account</h2>
+        <p>Join ETHIO JOB today.</p>
+
+        <form id="registerForm">
+            <label>Full Name</label>
+            <input type="text" id="full_name" required placeholder="Enter your full name">
+
+            <label>Email Address</label>
+            <input type="email" id="email" required placeholder="Enter your email">
+
+            <label>Phone Number</label>
+            <input type="tel" id="phone" placeholder="Enter your phone number">
+
+            <label>Password</label>
+            <input type="password" id="password" required minlength="8" placeholder="Create a password">
+
+            <label>Account Type</label>
+            <select id="role" required>
+                <option value="">Select account type</option>
+                <option value="job-seeker">Job Seeker</option>
+                <option value="employer">Employer</option>
+            </select>
+
+            <button type="submit">Create Account</button>
+        </form>
+
+        <p>Already registered? <a href="login.html">Login here</a></p>
+    </div>
+</main>
+
+<footer>
+    <p>© 2026 ETHIO JOB. All Rights Reserved.</p>
+</footer>
+
+<script src="js/register.js"></script>
+</body>
+</html>

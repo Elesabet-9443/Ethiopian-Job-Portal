@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Seeker Dashboard | ETHIO JOB</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+<header class="navbar">
+    <h2>ETHIO <span>JOB</span></h2>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="jobs.html">Browse Jobs</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="login.html">Logout</a>
+    </nav>
+</header>
+
+<main class="dashboard-container">
+
+    <section class="welcome-section">
+        <div>
+            <p class="welcome-label">JOB SEEKER DASHBOARD</p>
+            <h1>Welcome, <span id="userName">Job Seeker</span>!</h1>
+            <p>Manage your job search and track your applications.</p>
+        </div>
+
+        <a href="jobs.html" class="browse-button">
+            Find Jobs
+        </a>
+    </section>
+
+    <!-- PROFILE -->
+
+    <section class="profile-card">
+        <div class="profile-avatar" id="profileInitial">J</div>
+
+        <div class="profile-info">
+            <h2 id="profileName">Job Seeker</h2>
+            <p id="profileEmail">seeker@example.com</p>
+            <p id="profilePhone">Phone number not provided</p>
+            <span class="account-label">Job Seeker</span>
+        </div>
+
+        <a href="register.html" class="edit-link">
+            Update Registration Details
+        </a>
+    </section>
+
+    <!-- STATISTICS -->
+
+    <section class="statistics">
+
+        <div class="stat-card">
+            <h3 id="totalApplications">0</h3>
+            <p>Total Applications</p>
+        </div>
+
+        <div class="stat-card">
+            <h3 id="pendingApplications">0</h3>
+            <p>Pending Applications</p>
+        </div>
+
+        <div class="stat-card">
+            <h3 id="shortlistedApplications">0</h3>
+            <p>Shortlisted</p>
+        </div>
+
+        <div class="stat-card">
+            <h3 id="acceptedApplications">0</h3>
+            <p>Accepted</p>
+        </div>
+
+    </section>
+
+    <!-- APPLICATIONS -->
+
+    <section class="dashboard-card">
+        <div class="section-heading">
+            <h2>My Applications</h2>
+            <a href="jobs.html">Find More Jobs</a>
+            <a href="my-applications.html">My Applications</a>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Job Title</th>
+                        <th>Company</th>
+                        <th>Date Applied</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="applicationsTable">
+                    <tr>
+                        <td colspan="4">
+                            No applications submitted yet.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- SAVED JOBS -->
+
+    <section class="dashboard-card">
+        <div class="section-heading">
+            <h2>Saved Jobs</h2>
+            <a href="jobs.html">Browse Jobs</a>
+        </div>
+
+        <div id="savedJobs">
+            <p class="empty-message">
+                You have not saved any jobs yet.
+            </p>
+        </div>
+    </section>
+
+    <!-- QUICK LINKS -->
+
+    <section class="quick-links">
+        <h2>Quick Actions</h2>
+
+        <div class="quick-link-container">
+            <a href="jobs.html">Browse Available Jobs</a>
+            <a href="register.html">Update Your Details</a>
+            <a href="index.html">Return to Homepage</a>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>&copy; 2026 ETHIO JOB. All rights reserved.</p>
+</footer>
+
+<script src="js/dashboard.js"></script>
+
+</body>
+</html>
