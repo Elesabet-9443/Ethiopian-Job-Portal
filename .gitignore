@@ -4,3 +4,4 @@
 venv/
 __pycache__/
 *.pyc
+/backend/database/ethiopian_job_portal.sql
